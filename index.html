@@ -47,6 +47,7 @@ main{position:relative;z-index:1;border-bottom:10px solid #1f7a4d}
 <button id="no">No asistiré</button>
 </div>
 </main>
+<audio id="cancion" src="https://www.image2url.com/r2/default/audio/1798428877093-b3ed8b7b-b6ef-45f3-8dec-1d69c45ba08c.mp3" loop></audio>
 <script>
 for(let k=0;k<45;k++){
   const f=document.createElement('span');
@@ -57,6 +58,34 @@ for(let k=0;k<45;k++){
   document.body.appendChild(f);
 }
 const no=document.getElementById('no'),si=document.getElementById('si');
+const cancion=document.getElementById('cancion');
+let mudo=false;
+function iniciar(){
+  if(!mudo)cancion.play().catch(()=>{});
+}
+iniciar();
+const son=document.createElement('button');
+son.textContent='🎵';
+son.setAttribute('aria-label','Activar sonido');
+son.style.cssText='position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;border-radius:50%;font-size:1.3rem;z-index:3';
+son.addEventListener('click',()=>{
+  if(!mudo&&!cancion.paused){
+    mudo=true;
+    cancion.pause();
+  }else{
+    mudo=false;
+    iniciar();
+  }
+  son.textContent=mudo?'🔇':'🎵';
+  son.setAttribute('aria-label',mudo?'Activar sonido':'Silenciar');
+});
+document.body.appendChild(son);
+const portada=document.createElement('button');
+portada.textContent='📩 Tienes una convocatoria. Toca para abrirla';
+portada.style.cssText='position:fixed;inset:0;width:100%;z-index:5;border:0;border-radius:0;background:#0b2e22;color:#fff;font-size:1.3rem;padding:24px';
+portada.addEventListener('click',()=>{iniciar();portada.remove();});
+document.body.appendChild(portada);
+['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>document.addEventListener(t,iniciar,true));
 const frases=['No asistiré','¿Seguro?','Casi…','Ni lo intentes','Piénsalo bien','Hay refrigerio'];
 let n=0;
 function huir(e){
