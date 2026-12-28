@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curso obligatorio del sábado</title>
+<meta name="claude:search" content="Broma del Día de los Inocentes: una falsa confirmación de asistencia a un curso de sábado, para compañeros de oficina. El botón para negarse huye del cursor o del dedo, y al aceptar aparece confeti con un mensaje de inocente.">
+<style>
+:root{color-scheme:light;--bg:#e8eefc;--card:#fff;--ink:#14213d;--mut:#4d5a78;--go:#1f4fd8;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1730;--card:#1a2444;--ink:#eef2ff;--mut:#b4bfdd;--go:#8fadff;--on:#0f1730}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1730;--card:#1a2444;--ink:#eef2ff;--mut:#b4bfdd;--go:#8fadff;--on:#0f1730}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;display:grid;place-items:center;padding:20px}
+main{background:var(--card);border-top:8px solid var(--go);border-radius:6px;padding:28px 22px;max-width:440px;width:100%}
+h1{font-size:1.6rem;margin:0 0 12px}
+p{color:var(--mut);line-height:1.5}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+button{font:inherit;font-weight:600;padding:12px 18px;border-radius:6px;border:2px solid var(--go);cursor:pointer;background:var(--card);color:var(--ink)}
+#si{background:var(--go);color:var(--on)}
+#no.huye{position:fixed;z-index:2}
+i{position:fixed;top:-12px;width:9px;height:14px;animation:cae 2.8s linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){i{display:none}}
+body{background:radial-gradient(circle at 20% 10%,color-mix(in srgb,var(--go) 28%,var(--bg)),var(--bg) 65%)}
+main{border-top:0;border-radius:20px;padding:0 24px 28px;overflow:hidden;box-shadow:0 20px 50px #0003}
+.cab{background:var(--go);color:var(--on);margin:0 -24px 22px;padding:14px 24px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:.9rem}
+h1{line-height:1.2}
+.btns button{flex:1;border-radius:999px;transition:transform .15s,left .15s,top .15s}
+.btns button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button.huye{border-radius:999px;box-shadow:0 8px 20px #0004}
+body{--go:#b3202e;--on:#fff;--card:#fffaf2;--ink:#173a2b;--mut:#44574d;color:var(--ink);background:linear-gradient(#0b2e22,#17553d)}
+main{position:relative;z-index:1;border-bottom:10px solid #1f7a4d}
+.cab{background:repeating-linear-gradient(45deg,#b3202e 0 18px,#8f1722 18px 36px)}
+.copo{position:fixed;top:-20px;color:#fff;pointer-events:none;animation:cae linear infinite}
+@media(prefers-reduced-motion:reduce){.copo{display:none}}
+</style>
+</head>
+<body>
+<main aria-live="polite">
+<div class="cab"><span>🎄 Capacitación interna</span><span>⏳ Cupos limitados</span></div>
+<h1 id="t">Curso obligatorio este sábado</h1>
+<p id="m">“Gestión del tiempo: cómo aprovechar las 9 horas y media de tu sábado”. De 8:00 a. m. a 5:30 p. m. Confirma tu asistencia.</p>
+<div class="btns" id="b">
+<button id="si">Asistiré</button>
+<button id="no">No asistiré</button>
+</div>
+</main>
+<script>
+for(let k=0;k<45;k++){
+  const f=document.createElement('span');
+  f.className='copo';
+  f.textContent='❄';
+  f.setAttribute('aria-hidden','true');
+  f.style.cssText=`left:${Math.random()*97}vw;font-size:${10+Math.random()*16}px;animation-duration:${6+Math.random()*7}s;animation-delay:-${Math.random()*12}s`;
+  document.body.appendChild(f);
+}
+const no=document.getElementById('no'),si=document.getElementById('si');
+const frases=['No asistiré','¿Seguro?','Casi…','Ni lo intentes','Piénsalo bien','Hay refrigerio'];
+let n=0;
+function huir(e){
+  e.preventDefault();
+  no.textContent=frases[++n%frases.length];
+  no.classList.add('huye');
+  document.body.appendChild(no);
+  const w=innerWidth-no.offsetWidth-24,h=innerHeight-no.offsetHeight-96;
+  no.style.left=12+Math.random()*Math.max(0,w)+'px';
+  no.style.top=48+Math.random()*Math.max(0,h)+'px';
+}
+['pointerenter','pointerdown','click'].forEach(t=>no.addEventListener(t,huir));
+si.addEventListener('click',()=>{
+  no.remove();
+  document.getElementById('b').remove();
+  document.getElementById('t').textContent='¡Feliz Día de los Inocentes!';
+  document.getElementById('m').textContent='No hay curso. Disfruta tu sábado (tu primera lección de gestión del tiempo: no regalar tu sábado).';
+  for(let k=0;k<90;k++){
+    const c=document.createElement('i');
+    c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360},85%,55%);animation-delay:${Math.random()}s`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+});
+</script>
+</body>
+</html>
